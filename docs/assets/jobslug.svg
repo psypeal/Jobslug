@@ -1,26 +1,26 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="350" height="90" viewBox="0 0 700 180" role="img" aria-labelledby="title description">
   <title id="title">Jobslug</title>
-  <desc id="description">A blue and teal J folds into a checkmark beneath an orange dot.</desc>
+  <desc id="description">A blue J folds into a checkmark beneath an orange dot.</desc>
   <defs>
     <linearGradient id="ribbon" x1="17%" y1="94%" x2="85%" y2="22%">
-      <stop id="hook" offset="0" stop-color="#008eb9"/>
-      <stop id="stem" offset="1" stop-color="#2150d9"/>
+      <stop id="tip" offset="0" stop-color="#136fe7"/>
+      <stop id="bend" offset="1" stop-color="#293fd0"/>
     </linearGradient>
   </defs>
   <style>
     @media (prefers-color-scheme: dark) {
-      #hook { stop-color: #1fd2ca }
-      #stem { stop-color: #3b7fff }
-      #fold { fill: #65f9d6 }
-      #dot { fill: #ffb442 }
+      #tip { stop-color: #37b3ff }
+      #bend { stop-color: #456bff }
+      #fold { fill: #68f7ce }
+      #dot { fill: #ffaf46 }
       #wordmark { fill: #f1f6fa }
     }
   </style>
 
   <g transform="translate(20 22)">
     <path id="check" fill="url(#ribbon)" d="M53 7H127Q133 7 131 13L98 93C89 114 74 123 55 123Q36 123 19 106L-2 85L20 62L44 86Q58 100 69 77L85 39H40Z"/>
-    <path id="fold" fill="#009e91" d="M53 7H127Q132 7 131.5 11L85 39H40Z"/>
-    <circle id="dot" fill="#f45b23" cx="15" cy="23" r="16"/>
+    <path id="fold" fill="#009c9a" d="M53 7H127Q132 7 131.5 11L85 39H40Z"/>
+    <circle id="dot" fill="#fa581c" cx="15" cy="23" r="16"/>
   </g>
 
   <g id="wordmark" transform="translate(197 33)" fill="#151d2c" fill-rule="evenodd">
