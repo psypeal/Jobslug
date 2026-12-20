@@ -1,0 +1,77 @@
+{
+  "query": {
+    "jobName": "后端开发",
+    "address": "上海",
+    "max_pages": 2
+  },
+  "options": {
+    "cv": {
+      "version": "fictional-1",
+      "skills": [
+        {
+          "name": "Java",
+          "months": 48,
+          "confirmed_total": true,
+          "ref": "CV 1"
+        },
+        {
+          "name": "Spring Boot",
+          "ref": "CV 2"
+        },
+        {
+          "name": "Redis",
+          "ref": "CV 2"
+        }
+      ]
+    },
+    "preferences": [
+      "Spring Boot",
+      "Redis"
+    ]
+  },
+  "pages": [
+    [
+      {
+        "jobId": "A",
+        "company": "示例甲",
+        "jobName": "Java 后端开发",
+        "location": "上海",
+        "requirements": "Java 3年以上",
+        "description": "使用 Spring Boot"
+      },
+      {
+        "jobId": "B",
+        "company": "示例乙",
+        "jobName": "服务端工程师",
+        "location": "上海",
+        "requirements": "Java 3年以上",
+        "description": "开发后端服务，使用 Spring Boot 和 Redis"
+      }
+    ],
+    [
+      {
+        "jobId": "B",
+        "company": "示例乙",
+        "jobName": "服务端工程师",
+        "location": "上海",
+        "requirements": "Java 3年以上",
+        "description": "开发后端服务，使用 Spring Boot 和 Redis"
+      },
+      {
+        "jobId": "C",
+        "company": "示例丙",
+        "jobName": "Java 后端工程师",
+        "location": "上海",
+        "requirements": "Java 3年以上；必须熟悉 Kafka"
+      },
+      {
+        "jobId": "D",
+        "company": "示例丁",
+        "jobName": "高级后端工程师",
+        "location": "上海",
+        "requirements": "Java 5年以上",
+        "description": "使用 Spring Boot 和 Redis"
+      }
+    ]
+  ]
+}

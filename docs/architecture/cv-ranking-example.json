@@ -1,0 +1,162 @@
+{
+  "purpose": "Fictional acceptance example for tldraw page 03. No observed jobs or candidate data.",
+  "brief": {
+    "city": "上海",
+    "role": "software_backend",
+    "ordered_preferences": [
+      "Spring Boot",
+      "Redis"
+    ],
+    "requested_groups": 5
+  },
+  "cv": {
+    "version": "fictional-1",
+    "facts": [
+      {
+        "ref": "CV 1",
+        "field": "java_years_total",
+        "value": 4,
+        "source": "candidate_confirmed_total"
+      },
+      {
+        "ref": "CV 2",
+        "field": "project_stack",
+        "value": [
+          "Spring Boot",
+          "Redis"
+        ],
+        "source": "fictional_project"
+      }
+    ]
+  },
+  "source_order": [
+    "A",
+    "B",
+    "C",
+    "D"
+  ],
+  "jobs": [
+    {
+      "id": "A",
+      "title": "Java 后端开发",
+      "city": "上海",
+      "role": "software_backend",
+      "java_min_years": 3,
+      "tools": [
+        "Spring Boot"
+      ],
+      "required_tools": []
+    },
+    {
+      "id": "B",
+      "title": "服务端工程师",
+      "city": "上海",
+      "role": "software_backend",
+      "java_min_years": 3,
+      "tools": [
+        "Spring Boot",
+        "Redis"
+      ],
+      "required_tools": []
+    },
+    {
+      "id": "C",
+      "title": "Java 后端工程师",
+      "city": "上海",
+      "role": "software_backend",
+      "java_min_years": 3,
+      "tools": [
+        "Kafka"
+      ],
+      "required_tools": [
+        "Kafka"
+      ]
+    },
+    {
+      "id": "D",
+      "title": "高级后端工程师",
+      "city": "上海",
+      "role": "software_backend",
+      "java_min_years": 5,
+      "tools": [
+        "Spring Boot",
+        "Redis"
+      ],
+      "required_tools": []
+    }
+  ],
+  "expected": {
+    "supported_order": [
+      "B",
+      "A"
+    ],
+    "needs_review": [
+      "C"
+    ],
+    "excluded": [
+      "D"
+    ],
+    "evidence": [
+      {
+        "job": "B",
+        "field": "java_min_years",
+        "cv_ref": "CV 1",
+        "verdict": "supported"
+      },
+      {
+        "job": "B",
+        "field": "tools",
+        "cv_ref": "CV 2",
+        "verdict": "supported",
+        "preferences": [
+          "supported",
+          "supported"
+        ]
+      },
+      {
+        "job": "A",
+        "field": "java_min_years",
+        "cv_ref": "CV 1",
+        "verdict": "supported"
+      },
+      {
+        "job": "A",
+        "field": "tools",
+        "cv_ref": "CV 2",
+        "verdict": "supported",
+        "preferences": [
+          "supported",
+          "unknown"
+        ]
+      },
+      {
+        "job": "C",
+        "field": "required_tools",
+        "cv_ref": null,
+        "verdict": "unknown",
+        "question": "Which project, if any, used Kafka?"
+      },
+      {
+        "job": "D",
+        "field": "java_min_years",
+        "cv_ref": "CV 1",
+        "verdict": "conflict",
+        "reason": "Five years of Java are required and four years total are confirmed."
+      }
+    ]
+  },
+  "cases": [
+    {
+      "change": "CV 1 documents four years on one project without confirming total experience.",
+      "expected": "D moves to review. Four years of evidence alone cannot prove a five-year requirement is unmet."
+    },
+    {
+      "change": "The agent has no selected CV.",
+      "expected": "Switch to role discovery. No personalized verdicts."
+    },
+    {
+      "change": "The user supplies a new CV version with documented Kafka experience.",
+      "expected": "Re-evaluate the existing search using the new facts. C can move to supported. The connector receives no CV."
+    }
+  ]
+}

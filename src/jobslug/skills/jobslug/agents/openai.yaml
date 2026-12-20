@@ -1,0 +1,4 @@
+interface:
+  display_name: "Jobslug"
+  short_description: "Search Liepin and rank jobs against a selected CV"
+  default_prompt: "Use $jobslug to find Shanghai backend jobs on Liepin, compare them with my selected CV and show the five strongest matches with evidence."

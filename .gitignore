@@ -1,0 +1,25 @@
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+.uv-cache/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.coverage
+htmlcov/
+build/
+dist/
+.env
+.env.*
+!.env.example
+*.token
+*.key
+private/
+.jobslug/
+# Private research and early experiments remain outside the public tree.
+/CONCEPT.md
+/prototype/
+/docs/china-job-search/
+/docs/architecture/*
+!/docs/architecture/cv-ranking-example.json

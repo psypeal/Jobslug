@@ -1,0 +1,444 @@
+[
+  {
+    "name": "Title ambiguity and variants",
+    "query": {
+      "jobName": "后端开发",
+      "address": "上海",
+      "max_pages": 1
+    },
+    "options": {
+      "cv": {
+        "version": "engineer",
+        "skills": [
+          {
+            "name": "Java",
+            "ref": "P1"
+          },
+          {
+            "name": "Redis",
+            "ref": "P1"
+          }
+        ]
+      },
+      "preferences": [
+        "Redis"
+      ]
+    },
+    "rows": [
+      {
+        "job": {
+          "jobId": "1",
+          "company": "演示一",
+          "jobName": "数字后端开发工程师",
+          "location": "上海",
+          "industry": "芯片"
+        },
+        "grade": 0,
+        "judgment": "conflict"
+      },
+      {
+        "job": {
+          "jobId": "2",
+          "company": "演示二",
+          "jobName": "Java 后端开发",
+          "location": "上海-徐汇区"
+        },
+        "grade": 2,
+        "judgment": "eligible"
+      },
+      {
+        "job": {
+          "jobId": "3",
+          "company": "演示三",
+          "jobName": "Java 后端开发",
+          "location": "黄浦区"
+        },
+        "grade": 0,
+        "judgment": "review"
+      },
+      {
+        "job": {
+          "jobId": "4",
+          "company": "演示四",
+          "jobName": "Java 全栈工程师",
+          "location": "上海"
+        },
+        "grade": 0,
+        "judgment": "review"
+      },
+      {
+        "job": {
+          "jobId": "5",
+          "company": "演示五",
+          "jobName": "Java 开发",
+          "location": "上海"
+        },
+        "grade": 0,
+        "judgment": "review"
+      },
+      {
+        "job": {
+          "jobId": "6",
+          "company": "演示二",
+          "jobName": "Java 后端开发",
+          "location": "上海-杨浦区",
+          "description": "使用 Redis"
+        },
+        "grade": 3,
+        "judgment": "eligible"
+      },
+      {
+        "job": {
+          "jobId": "7",
+          "company": "演示六",
+          "jobName": "Java 服务端工程师",
+          "location": "上海",
+          "description": "使用 Redis"
+        },
+        "grade": 2,
+        "judgment": "eligible"
+      }
+    ]
+  },
+  {
+    "name": "Experience, pay and mandatory tools",
+    "query": {
+      "jobName": "后端开发",
+      "address": "上海",
+      "max_pages": 1
+    },
+    "options": {
+      "cv": {
+        "version": "developer",
+        "skills": [
+          {
+            "name": "Java",
+            "ref": "P"
+          },
+          {
+            "name": "Kafka",
+            "ref": "P"
+          }
+        ],
+        "work": [
+          {
+            "ref": "W",
+            "months": 48,
+            "confirmed_total": true
+          }
+        ]
+      },
+      "min_salary": {
+        "period": "month",
+        "cny": 20000
+      },
+      "preferences": [
+        "Kafka"
+      ]
+    },
+    "rows": [
+      {
+        "job": {
+          "jobId": "10",
+          "company": "测试甲",
+          "jobName": "Java 后端开发",
+          "location": "上海",
+          "salary": "15-19k/月"
+        },
+        "grade": 0,
+        "judgment": "conflict"
+      },
+      {
+        "job": {
+          "jobId": "11",
+          "company": "测试乙",
+          "jobName": "Java 后端开发",
+          "location": "上海",
+          "salary": "23-27k/月",
+          "workYears": "5年以上"
+        },
+        "grade": 0,
+        "judgment": "conflict"
+      },
+      {
+        "job": {
+          "jobId": "12",
+          "company": "测试丙",
+          "jobName": "Java 服务端开发",
+          "location": "上海",
+          "salary": "22-28k/月",
+          "requirements": "必须熟悉 Docker"
+        },
+        "grade": 0,
+        "judgment": "review"
+      },
+      {
+        "job": {
+          "jobId": "13",
+          "company": "测试丁",
+          "jobName": "Java 后端开发",
+          "location": "上海",
+          "salary": "23-30k·14薪",
+          "workYears": "3-5年"
+        },
+        "grade": 2,
+        "judgment": "eligible"
+      },
+      {
+        "job": {
+          "jobId": "14",
+          "company": "测试戊",
+          "jobName": "Java 后端开发",
+          "location": "上海",
+          "salary": "26-30k/月",
+          "workYears": "3年以上",
+          "requirements": "Kafka"
+        },
+        "grade": 3,
+        "judgment": "eligible"
+      },
+      {
+        "job": {
+          "jobId": "15",
+          "company": "测试己",
+          "jobName": "Java 服务端工程师",
+          "location": "上海",
+          "salary": "18-23k/月"
+        },
+        "grade": 0,
+        "judgment": "review"
+      }
+    ]
+  },
+  {
+    "name": "A different profession",
+    "query": {
+      "jobName": "医学编辑",
+      "address": "杭州",
+      "max_pages": 1
+    },
+    "options": {
+      "cv": {
+        "version": "editor",
+        "skills": [
+          {
+            "name": "医学编辑",
+            "ref": "P1"
+          },
+          {
+            "name": "循证医学",
+            "ref": "P2"
+          }
+        ],
+        "education": {
+          "ref": "E",
+          "degree": "硕士",
+          "confirmed_highest": true
+        }
+      },
+      "preferences": [
+        "循证医学"
+      ]
+    },
+    "rows": [
+      {
+        "job": {
+          "jobId": "21",
+          "company": "例甲",
+          "jobName": "医学编辑",
+          "location": "杭州",
+          "description": "循证医学综述",
+          "education": "本科及以上"
+        },
+        "grade": 3,
+        "judgment": "eligible"
+      },
+      {
+        "job": {
+          "jobId": "22",
+          "company": "例乙",
+          "jobName": "医学编辑",
+          "location": "杭州",
+          "education": "硕士"
+        },
+        "grade": 2,
+        "judgment": "eligible"
+      },
+      {
+        "job": {
+          "jobId": "23",
+          "company": "例丙",
+          "jobName": "医学编辑",
+          "location": "杭州",
+          "education": "博士"
+        },
+        "grade": 0,
+        "judgment": "conflict"
+      },
+      {
+        "job": {
+          "jobId": "24",
+          "company": "例丁",
+          "jobName": "医学编辑",
+          "location": "南京"
+        },
+        "grade": 0,
+        "judgment": "conflict"
+      },
+      {
+        "job": {
+          "jobId": "25",
+          "company": "例戊",
+          "jobName": "医学编辑",
+          "location": "杭州",
+          "education": "全日制本科"
+        },
+        "grade": 0,
+        "judgment": "review"
+      },
+      {
+        "job": {
+          "jobId": "26",
+          "company": "例己",
+          "jobName": "医学编辑",
+          "location": "杭州"
+        },
+        "grade": 1,
+        "judgment": "eligible"
+      }
+    ]
+  },
+  {
+    "name": "Thin summaries and a genuine tie",
+    "query": {
+      "jobName": "后端开发",
+      "address": "上海",
+      "max_pages": 1
+    },
+    "options": {
+      "cv": {
+        "version": "entry",
+        "skills": [
+          {
+            "name": "Java",
+            "ref": "C1"
+          }
+        ]
+      }
+    },
+    "rows": [
+      {
+        "job": {
+          "jobId": "36",
+          "company": "演示甲",
+          "jobName": "Java 后端开发",
+          "location": "上海",
+          "description": "核心服务研发"
+        },
+        "grade": 3,
+        "judgment": "eligible"
+      },
+      {
+        "job": {
+          "jobId": "31",
+          "company": "演示乙",
+          "jobName": "Java 后端工程师",
+          "location": "上海",
+          "description": "客户现场维护"
+        },
+        "grade": 1,
+        "judgment": "eligible"
+      },
+      {
+        "job": {
+          "jobId": "32",
+          "company": "演示丙",
+          "jobName": "前端工程师",
+          "location": "上海"
+        },
+        "grade": 0,
+        "judgment": "conflict"
+      },
+      {
+        "job": {
+          "jobId": "33",
+          "company": "演示丁",
+          "jobName": "Java 后端开发",
+          "location": "闵行区"
+        },
+        "grade": 0,
+        "judgment": "review"
+      },
+      {
+        "job": {
+          "jobId": "34",
+          "company": "演示戊",
+          "jobName": "Java 服务端研发",
+          "location": "上海"
+        },
+        "grade": 2,
+        "judgment": "eligible"
+      }
+    ]
+  },
+  {
+    "name": "No supported role",
+    "query": {
+      "jobName": "后端开发",
+      "address": "上海",
+      "max_pages": 1
+    },
+    "options": {
+      "cv": {
+        "version": "graduate",
+        "skills": [
+          {
+            "name": "Java",
+            "ref": "C1"
+          }
+        ],
+        "work": [
+          {
+            "ref": "W",
+            "months": 12,
+            "confirmed_total": true
+          }
+        ]
+      }
+    },
+    "rows": [
+      {
+        "job": {
+          "jobId": "41",
+          "company": "测试一",
+          "jobName": "Java 后端开发",
+          "location": "上海",
+          "workYears": "5年以上"
+        },
+        "grade": 0,
+        "judgment": "conflict"
+      },
+      {
+        "job": {
+          "jobId": "42",
+          "company": "测试二",
+          "jobName": "Java 后端开发",
+          "location": "上海",
+          "requirements": "必须掌握 Kafka"
+        },
+        "grade": 0,
+        "judgment": "review"
+      },
+      {
+        "job": {
+          "jobId": "43",
+          "company": "测试三",
+          "jobName": "Java 后端开发",
+          "location": "合肥"
+        },
+        "grade": 0,
+        "judgment": "conflict"
+      }
+    ]
+  }
+]
