@@ -1,10 +1,62 @@
 <div align="center">
 
-[English](README.md) &nbsp; / &nbsp; **简体中文**
-
 # ![Jobslug](docs/assets/jobslug.svg)
 
-**让 AI 助手根据你的简历筛选猎聘职位，说明每个岗位的推荐理由。**
+</div>
+
+<details name="jobslug-language" lang="en">
+<summary align="center"><strong>Search Liepin with your AI agent</strong></summary>
+
+<div align="center" id="english">
+
+**English** &nbsp; / &nbsp; [简体中文](#chinese)
+
+[Agent setup](docs/setup.md) &nbsp; · &nbsp; [Ranking](docs/agent-workflow.md) &nbsp; · &nbsp; [v0.1.0](https://github.com/psypeal/Jobslug/releases/tag/v0.1.0)
+
+</div>
+
+## One search, four jobs
+
+> Find backend jobs in Shanghai that fit my four years of Java experience. Prioritize Spring Boot and Redis. What do I need to confirm?
+
+The demo has five listings across two pages. Jobslug removes one duplicate and checks four jobs against a fictional CV.
+
+| Result | Job and evidence |
+| :---: | :--- |
+| **1st** | **B · Backend engineer** matches both Spring Boot and Redis. |
+| **2nd** | **A · Java backend developer** lists Spring Boot. Redis is unconfirmed. |
+| **Review** | **C · Java backend engineer** requires Kafka. Your CV doesn’t mention it. |
+| **Excluded** | **D · Senior backend engineer** requires five years of Java. You have four. |
+
+<details>
+<summary><strong>Try the demo without an account</strong></summary>
+
+Use [uv](https://docs.astral.sh/uv/), Git and Python 3.11+. This command needs network access to load Jobslug. The demo uses fictional data and never contacts Liepin. It prints the original Chinese job titles.
+
+```sh
+uvx --from git+https://github.com/psypeal/Jobslug@v0.1.0 jobslug demo --summary
+```
+
+To run offline after installation, [install the wheel](docs/setup.md#command-line).
+
+</details>
+
+## Use your own CV
+
+[Connect your agent](docs/setup.md), select your CV and specify a role and city. Jobslug searches via [Liepin’s official MCP](https://github.com/liepin-tech-2026/liepin-job-mcp) and ranks locally. You can compare CVs without another search.
+
+**Read-only.** Jobslug never sends your CV to Liepin, applies for jobs or contacts recruiters. Live search requires your own authorization. Some listings include only a summary.
+
+[Privacy](PRIVACY.md) · [Skill](src/jobslug/skills/jobslug/SKILL.md) · [CLI](docs/setup.md#command-line) · [Contribute](CONTRIBUTING.md) · [MIT](LICENSE)
+
+</details>
+
+<details name="jobslug-language" lang="zh-CN" open>
+<summary align="center"><strong>用 AI 助手在猎聘找工作</strong></summary>
+
+<div align="center" id="chinese">
+
+[English](#english) &nbsp; / &nbsp; **简体中文**
 
 [接入助手](docs/setup.zh-CN.md) &nbsp; · &nbsp; [匹配规则](docs/agent-workflow.zh-CN.md) &nbsp; · &nbsp; [v0.1.0](https://github.com/psypeal/Jobslug/releases/tag/v0.1.0)
 
@@ -14,7 +66,7 @@
 
 > 我有四年 Java 开发经验。帮我找上海的后端岗位，优先考虑用 Spring Boot 和 Redis 的团队，也列出还需要确认的条件。
 
-在这个虚构示例中，Jobslug 从两页搜索结果里找到 5 条记录，其中 1 条重复。
+示例中有两页虚构职位，共 5 条。Jobslug 去重后，将 4 个岗位逐一与简历比对。
 
 | 结&nbsp;果 | 岗位与判断依据 |
 | :---: | :--- |
@@ -43,3 +95,5 @@ uvx --from git+https://github.com/psypeal/Jobslug@v0.1.0 jobslug demo --summary
 **只读搜索。** Jobslug 不向猎聘发送简历，不投递，也不联系招聘方。搜索真实职位需要本人授权。部分岗位仅提供摘要，完整要求仍需核实。
 
 [隐私](docs/setup.zh-CN.md#隐私与授权) · [助手技能](src/jobslug/skills/jobslug/SKILL.md) · [命令行](docs/setup.zh-CN.md#命令行) · [参与贡献](CONTRIBUTING.md) · [MIT](LICENSE)
+
+</details>

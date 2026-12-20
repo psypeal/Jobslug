@@ -1,62 +1,28 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1060 232" width="1060" height="232" role="img" aria-labelledby="title description">
+<svg xmlns="http://www.w3.org/2000/svg" width="350" height="90" viewBox="0 0 700 180" role="img" aria-labelledby="title description">
   <title id="title">Jobslug</title>
-  <desc id="description">The Jobslug wordmark beside a tangerine slug carrying a stack of shortlisted jobs.</desc>
-  <rect width="1060" height="232" rx="24" fill="#0c3936"/>
+  <desc id="description">A teal J folds into a checkmark beneath an orange dot.</desc>
+  <style>
+    @media (prefers-color-scheme: dark) {
+      #check { fill: #19b398 }
+      #fold { fill: #6ef0c7 }
+      #dot { fill: #ffa267 }
+      #wordmark { fill: #f1f6fa }
+    }
+  </style>
 
-  <!-- Hand-lettered wordmark, with no font dependency. -->
-  <g transform="translate(68 51) scale(.94)" fill="#fff9e8" fill-rule="evenodd">
-    <path d="M28 5H79V72C79 98 64 113 39 113C17 113 2 101 0 80L24 76C25 86 31 91 39 91C49 91 54 85 54 72V27H28Z"/>
-    <path d="M132 28A42.5 42.5 0 1 0 132 113A42.5 42.5 0 1 0 132 28M132 49C143 49 150 58 150 70.5S143 92 132 92S114 83 114 70.5S121 49 132 49"/>
-    <path d="M184 0H208V39C213 32 222 28 232 28C254 28 270 46 270 70.5S254 113 232 113C220 113 212 109 207 102V111H184ZM226 49C215 49 207 58 207 70.5S215 92 226 92S245 83 245 70.5S237 49 226 49"/>
-    <path d="M274 100L286 84C293 90 303 95 314 95C321 95 325 93 325 89C325 84 319 83 306 80C286 76 278 68 278 54C278 38 292 28 313 28C326 28 338 32 347 39L336 55C329 50 320 46 312 46C305 46 301 48 301 52C301 56 306 58 320 61C339 65 348 72 348 87C348 103 335 113 313 113C298 113 284 109 274 100Z"/>
-    <path d="M358 0H382V111H358Z"/>
-    <path d="M396 30H420V76C420 86 425 92 434 92C444 92 450 85 450 74V30H474V111H451V101C445 109 436 113 425 113C406 113 396 101 396 81Z"/>
-    <path d="M546 30H569V103C569 129 553 143 524 143C510 143 498 140 488 134L496 116C504 121 514 124 524 124C538 124 545 117 545 104V99C539 106 530 109 520 109C499 109 483 92 483 69S499 28 521 28C532 28 541 32 546 39ZM527 49C516 49 508 57 508 69S516 89 527 89C538 89 546 81 546 69S538 49 527 49"/>
-  </g>
-
-  <!-- A small trail and the job cards. -->
-  <g fill="#a8e9bd">
-    <path d="M647 93Q649 109 664 111Q649 113 647 129Q645 113 630 111Q645 109 647 93"/>
-    <path d="M959 41Q961 53 972 55Q961 57 959 69Q957 57 946 55Q957 53 959 41"/>
-    <circle cx="673" cy="147" r="3.5"/>
-    <circle cx="796" cy="42" r="3.5"/>
-  </g>
-  <path d="M916 159C1001 160 1050 96 1006 90C973 85 967 130 1060 143" fill="none" stroke="#74b297" stroke-width="3.5" stroke-dasharray="2 11" stroke-linecap="round"/>
-  <ellipse cx="843" cy="188" rx="158" ry="11" fill="#062d2c"/>
-  <g stroke="#082c29" stroke-width="5" stroke-linejoin="round" stroke-linecap="round">
-    <rect x="799" y="63" width="85" height="102" rx="10" fill="#75d5ab" transform="rotate(-13 841 114)"/>
-    <rect x="854" y="67" width="82" height="105" rx="10" fill="#ffca69" transform="rotate(19 895 119)"/>
-    <g transform="rotate(7 864 107)">
-      <rect x="817" y="43" width="94" height="123" rx="11" fill="#fff9e8"/>
-      <path d="M836 68H869M836 83H883" stroke="#77ad99" stroke-width="6"/>
-      <path d="M842 106L855 118L882 92" fill="none" stroke="#168165" stroke-width="8"/>
-    </g>
+  <g transform="translate(20 22)">
+    <path id="check" fill="#008970" d="M53 7H127Q133 7 131 13L98 93C89 114 74 123 55 123Q36 123 19 106L-2 85L20 62L44 86Q58 100 69 77L85 39H40Z"/>
+    <path id="fold" fill="#14ba98" d="M53 7H127Q132 7 131.5 11L85 39H40Z"/>
+    <circle id="dot" fill="#ff7945" cx="15" cy="23" r="16"/>
   </g>
 
-  <!-- Two eye stalks and a single flowing body. -->
-  <g fill="none" stroke-linecap="round">
-    <path d="M724 104Q718 80 701 66M758 98Q763 70 753 53" stroke="#082c29" stroke-width="20"/>
-    <path d="M724 104Q718 80 701 66M758 98Q763 70 753 53" stroke="#ff934e" stroke-width="11"/>
-  </g>
-  <path d="M694 134C694 105 710 85 741 85C779 85 781 126 813 132C845 138 862 128 901 138C938 148 954 169 992 160C1005 157 1006 171 987 181C970 190 945 191 911 191H764C717 191 694 169 694 134Z" fill="#ff954d" stroke="#082c29" stroke-width="5"/>
-  <path d="M699 147C724 174 767 168 810 168C868 168 945 190 995 165C991 182 955 188 911 188H764C724 188 705 169 699 147Z" fill="#ffd28a"/>
-  <path d="M782 132C799 155 840 135 882 144" fill="none" stroke="#ffb56b" stroke-width="6" stroke-linecap="round"/>
-  <g fill="#fff9e8" stroke="#082c29" stroke-width="5">
-    <circle cx="694" cy="58" r="20"/>
-    <circle cx="749" cy="44" r="21"/>
-  </g>
-  <g fill="#082c29">
-    <circle cx="688" cy="59" r="10"/>
-    <circle cx="743" cy="45" r="10.5"/>
-    <circle cx="690" cy="55" r="3" fill="#fff9e8"/>
-    <circle cx="745" cy="41" r="3" fill="#fff9e8"/>
-    <path d="M711 123Q720 142 739 124" stroke="#082c29" stroke-width="5" fill="none" stroke-linecap="round"/>
-  </g>
-  <g fill="#e6633d">
-    <ellipse cx="756" cy="120" rx="10" ry="6" transform="rotate(-10 756 120)"/>
-    <circle cx="805" cy="152" r="4"/>
-    <circle cx="820" cy="157" r="3"/>
-    <circle cx="914" cy="158" r="4"/>
-    <circle cx="925" cy="164" r="3"/>
+  <g id="wordmark" transform="translate(197 33)" fill="#151d2c" fill-rule="evenodd">
+    <path id="J" transform="translate(-6 0) scale(1.10 1)" d="M41 1H60V69C60 90 49 101 29 101C10 101 0 90 0 71H19C19 80 22 85 30 85S41 80 41 69Z"/>
+    <path id="o" d="M107 25C129 25 144 40 144 63S129 101 107 101S70 86 70 63S85 25 107 25ZM107 40C95 40 89 49 89 63S95 86 107 86S125 77 125 63S119 40 107 40Z"/>
+    <path id="b" d="M154 0H172V36C177 29 184 25 194 25C213 25 226 40 226 63S213 101 194 101C184 101 176 97 171 89V99.5H154ZM190 40C178 40 172 49 172 63S178 86 190 86S207 77 207 63S202 40 190 40Z"/>
+    <path id="s" d="M232 88L243 77C248 83 255 87 265 87C273 87 278 84 278 79C278 74 274 72 260 69C241 65 234 59 234 47C234 34 245 25 264 25C277 25 287 29 294 37L283 48C278 42 271 39 263 39C256 39 252 42 252 46C252 51 257 53 270 56C288 60 296 65 296 78C296 92 284 101 265 101C251 101 239 96 232 88Z"/>
+    <path id="l" d="M305 0H323V99.5H305Z"/>
+    <path id="u" d="M336 26.5H354V70C354 80 359 85 368 85C378 85 385 78 385 66V26.5H403V99.5H385.5V89C381 97 373 101 362 101C346 101 336 91 336 73Z"/>
+    <path id="g" d="M466 26.5H483V95C483 117 470 129 446 129C433 129 423 126 414 120L422 107C428 111 437 114 446 114C459 114 465 108 465 96V88C460 95 452 99 442 99C424 99 411 84 411 62S424 25 443 25C453 25 461 29 466 37ZM448 40C436 40 430 49 430 62S436 84 448 84S465 75 465 62S459 40 448 40Z"/>
   </g>
 </svg>
