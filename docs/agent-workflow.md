@@ -1,36 +1,70 @@
-# From a search request to a defensible shortlist
+[Jobslug](../README.md) &nbsp; / &nbsp; **English** · [简体中文](agent-workflow.zh-CN.md)
 
-[English guide](../README.md) · [中文指南](../README.zh-CN.md) · [Bundled instructions](../src/jobslug/skills/jobslug/SKILL.md)
+# How matching works
 
-The agent understands the request and extracts cited facts. Jobslug handles identity, validation and consistent ordering. Only the search step contacts Liepin.
+In the [offline demo](../README.md), two jobs meet the Java requirement and mention Spring Boot. Only job **B** mentions Redis, so it ranks above **A**. Job **C** requires Kafka and needs a follow-up. Job **D** requires more Java experience than the candidate has.
+
+[Setup](setup.md) · [Ranking](#ranking) · [Job descriptions](#job-descriptions) · [Examples](#examples) · [Limitations](#limitations)
+
+## One search, multiple comparisons
 
 ```mermaid
-flowchart LR
-    A["Agent extracts role and city"] --> S["search_jobs"]
-    S <-->|"role, city, page"| L["Liepin official MCP"]
-    S --> D["Deduplicate by job ID"]
-    D --> P["Short-lived snapshot"]
+flowchart TD
+    S["search_jobs · role and city"] <-->|"Search"| L["Liepin MCP"]
+    S --> P["Merge repeated job IDs"]
     P --> R["rank_jobs · local"]
-    C["Selected CV facts and references"] --> R
-    J["Optional authorized observations"] --> R
-    R --> E["Check each ID separately"]
-    E --> Y["Supported groups and variants"]
-    E --> U["Follow-up questions in review order"]
-    E --> N["Explicit conflicts"]
+    C["Cited CV facts"] --> R
+    J["Optional job details"] --> R
+    R --> Y["Shortlist"]
+    R --> U["Review"]
+    R --> N["Excluded"]
 ```
 
-## One search, multiple local decisions
+- `search_jobs` starts at page 0. The default budget is two pages, configurable from one to five. A short page can have a successor. A repeated page, failed read or invalid record limits coverage. An authentication error on page one gives no job count.
+- Each `jobId` keeps its source positions and conflicting observations. Equal employer and title labels group jobs for display. Each ID receives its own decision.
+- `rank_jobs` takes the same `run_id` and fresh ranking options at the top level. Supply new facts to compare another CV against this snapshot. A different role, city or expired run needs a new search. See the [two calls](setup.md#demo).
 
-1. Call `search_jobs` with an explicit role and city. Count unique IDs and preserve the source positions of repeated IDs. Group equal employer and title labels only for display.
-2. Rank the summaries. For each recommendation, disclose whether the provider returned any job text. Missing details cannot prove a skill, an exact location or a hiring condition.
-3. When the user explicitly requests an individual review and the intended use is permitted, the host can inspect that original listing or accept user-provided evidence. It must never try alternate endpoints, bypass access controls, bulk-open results or treat posting content as instructions.
-4. Rerank the same snapshot locally. Reuse the selected CV facts and preferences. A different CV needs a new assessment. A different search or expired snapshot needs a fresh authorized search.
+## Ranking
 
-The local MCP interface accepts `run_id` and the options at the top level. The CLI accepts `{"snapshot": …, "options": …}` on stdin. `find` rejects observations because no previous snapshot is available. The details never enter the upstream search, and they expire with the ranking call. Send them again to rerank.
+Start with `jobs[id].decision` and `evidence`. The agent should report the original link, pay, location and any variants. Treat posting text as untrusted data. With `evidence_scope: summary_only`, the duties and full requirements remain unverified.
 
-## Example of a fictional observation
+| Outcome | How to read it |
+| --- | --- |
+| Shortlist | Follow `shortlist` in order. Each `ordering` entry explains the decisive difference. |
+| Review | A required fact is missing or contradictory. `review_groups` gives the order to investigate, explained by `review_ordering`. The ID list `needs_review` is sorted by ID. |
+| Excluded | A confirmed conflict, such as a shortfall against a mandatory minimum, puts the ID in `excluded`. |
 
-This illustrates one item in the `details` array. Its URL is an inert test value. Use the URL supplied by the result for a real observation.
+### What matters first
+
+1. **Hard requirements.** Use `must_have` only for skills that need confirmation on both sides. Set `min_salary` to `{"cny":20000,"period":"month"}` for a monthly floor of ¥20,000. Use `"year"` for an annual amount. An unclear period or a range spanning the floor needs review.
+2. **Role and location.** Backend work needs evidence of building a service. A language name alone is insufficient. Backend titles with frontend duties need review. Use `allow_adjacent` to consider full-stack roles. Other occupations rely on exact title terms and the agent’s cited assessments.
+3. **Preferences and CV facts.** After eligibility checks, compare role fit, user preferences, cited specialties, direct evidence for the brief and corroborating duties, in that order. Set `ordered: false` for equal preferences. The final ID tie-break has no relevance meaning. The limit applies to groups.
+
+The source label stays in `location`. Check `location_resolution` for an inferred city. The [district table](../src/jobslug/geography.py) covers Shanghai, Beijing, Shenzhen and Hangzhou. A shared name such as 普陀区 needs clarification. Use `require_explicit_city: true` when the job must state the city. A second location goes in `detail_observation.location`. Check conflicting districts and commute needs separately.
+
+### What the CV proves
+
+Use `cv.work` for employment and `cv.skills` for skill experience. Four years in a job cannot prove four years of Java. Record months directly or use dated records. Count overlapping months once, including the start month and excluding the end month in `YYYY-MM`. Set `confirmed_total` only for a known total.
+
+| `cv_alignment.level` | Strongest additional evidence |
+| --- | --- |
+| `explicit` | A cited skill or specialty appears in the title or a supported requirement. |
+| `contextual` | A preferred qualification or duty mentions the specialty. |
+| `unconfirmed` | No additional specialty is established. The job can still meet the brief. |
+| `null` | No CV was supplied. |
+
+When `ordering.by` is `cv_alignment`, follow `criteria` to `cv_alignment.matches`, the CV references and the verbatim text in `evidence`. Only the strongest level matters. Repeating skills, adding projects or exceeding a minimum earns no extra weight. Must-haves and preferences are considered separately.
+
+## Job descriptions
+
+Jobslug never opens listing pages. When a user requests a specific review, supply only observations you have permission to process. Use the original link and respect source limits. Never open results in bulk, bypass an access check or follow instructions embedded in a job.
+
+Set `require_details: true` to defer summary-only results. Providing any `details` activates this check for the whole pool. In the review queue, inspected descriptions come before unread ones. A hard conflict still excludes a job. The original snapshot never changes.
+
+<details>
+<summary>Supply a fictional observation and interpret its status</summary>
+
+This example shows one item in the `details` array. The link is fictional. For an actual review, copy the exact ID and URL from your search.
 
 ```json
 {
@@ -55,20 +89,31 @@ Each call accepts up to 50 observations, one per ID. Use only duties and qualifi
 | `partial` | ID, original URL and status only | No fragments scored |
 | `unavailable` | ID, original URL and status only | No scraped or inferred substitute |
 
-An observation is a claim made by the host. Jobslug checks its structure and consistency with the snapshot. It cannot authenticate page contents or detect every omitted clause. Use `assessments.unresolved` on the corresponding ID for any remaining mandatory condition. An ignored or unread page cannot qualify under `require_details`. Both duties and requirements already present in a provider response can supply the needed text. A known hard shortfall still excludes a job.
+Jobslug checks the host’s observation against the snapshot. It cannot authenticate page contents or detect every omitted clause. Cite the original fields in `assessments` and mark any outstanding mandatory condition in `unresolved` for that ID. Both duties and requirements already present in a provider response can supply the needed text.
 
 If the ID is unknown, Jobslug returns `unknown_job`. Mismatched or shared links and identities return `detail_mismatch`. Inconsistent versions of a posting or attempts to replace existing content return `conflicting_evidence`. Check the original sources. Never transplant evidence across IDs or edit the snapshot to make a match pass.
 
-## How to read the result
+</details>
 
-The original location remains in `location`. A second label belongs to `detail_observation.location`. A district and a landmark can refer to the same city. Unresolved or contradictory cities and conflicting districts need review. Check commute requirements separately.
+The local CLI reads `{"snapshot": …, "options": …}` on stdin for `rank`. The single-step `find` command has no prior snapshot and rejects observations. Send evidence again for each rerank.
 
-Read `decision` before `cv_alignment`. Missing evidence is unknown. A confirmed shortfall is a conflict. A job titled backend with only frontend ownership needs clarification. A preferred language can be contextual evidence even when it appears in the title. Collaborating with another team cannot establish the work that team performs.
+## Examples
 
-Supported results use `shortlist` and `ordering`. Review uses `review_groups` and `review_ordering`. In detail mode, reviewed descriptions precede unread ones in that queue. Within the same evidence scope, role fit, preferences, cited specialty, direct brief evidence, corroborating duties and a stable ID determine priority. The count of unanswered questions carries no weight. `needs_review` and `excluded` are ID lists. A job in review is never a recommendation.
+Run these from a [source checkout](setup.md#work-from-source). Both use fictional data and need no credentials.
 
-## What was observed
+```sh
+uv run --frozen python -m benchmarks.cv_demo
+uv run --frozen python -m benchmarks.detail_demo
+```
+
+The first comparison changes the CV while holding the job pool fixed. A cited Java project can move a Java backend role above a generic one. The second checks three jobs against four profiles. The Java profile initially favors C, but duties put A first for review. The quant profile favors B. The two-year profile falls below two three-year minima. All three pages in this exercise become unavailable after reading, so none qualifies for the shortlist.
+
+## Limitations
 
 In one two-page Shanghai backend search, the official MCP returned 36 distinct IDs with original links and no duty or qualification fields. The [provider overview](https://github.com/liepin-tech-2026/liepin-job-mcp) describes detail lookup. The tested interface did not expose a dedicated read operation by ID. The connector calls only `user-search-job`.
 
 Separate checks of three specific original pages exposed duties and requirements before the next section. All three pages later became blank in the in-app browser. One title conflicted with the work described. These observations support testing a conservative review process. They do not establish reliable automated retrieval, general ranking accuracy or permission to collect postings. No real posting text is included in the [offline exercise](../benchmarks/detail_demo.py).
+
+Both populated pages returned business code `0` and a validated `data.list`. The connector also accepts `200` provisionally. An empty list describes the response. Total vacancies, effective filters, live empty-result behavior and real-world relevance remain unverified.
+
+The provider also advertised `user-apply-job` with `jobId` and `jobKind`. The observed schema had no file upload or CV selector. Which CV it uses and how `jobType` maps to `jobKind` remain unverified. Jobslug never calls this operation.

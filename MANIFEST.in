@@ -1,6 +1,7 @@
 include CHANGELOG.md CONTRIBUTING.md LICENSE PRIVACY.md README.zh-CN.md SECURITY.md
 include .gitattributes .gitignore .github/workflows/checks.yml release-files.txt uv.lock
-include docs/agent-workflow.md docs/architecture/cv-ranking-example.json
+include docs/agent-workflow.md docs/agent-workflow.zh-CN.md docs/setup.md docs/setup.zh-CN.md
+include docs/architecture/cv-ranking-example.json docs/assets/jobslug.svg
 include scripts/check_stdio.py scripts/prepare_release.py
 include benchmarks/*.py benchmarks/synthetic.json
 include tests/*.py

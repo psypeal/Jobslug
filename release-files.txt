@@ -17,7 +17,11 @@ benchmarks/detail_demo.py
 benchmarks/evaluate.py
 benchmarks/synthetic.json
 docs/agent-workflow.md
+docs/agent-workflow.zh-CN.md
 docs/architecture/cv-ranking-example.json
+docs/assets/jobslug.svg
+docs/setup.md
+docs/setup.zh-CN.md
 pyproject.toml
 release-files.txt
 scripts/check_stdio.py

@@ -13,12 +13,25 @@ uv run --frozen ruff format --check src tests benchmarks scripts
 uv run --frozen mypy src
 uv run --frozen python -m pytest -q
 uv run --frozen python -m benchmarks.evaluate
+uv run --frozen python -m benchmarks.cv_demo
 uv run --frozen python -m benchmarks.detail_demo
 uv run --frozen python scripts/check_stdio.py
 uv run --frozen python scripts/prepare_release.py
 ```
 
 For a ranking change, include a failing fictional example, its corrected outcome, and a test with the input order reversed. Show whether the change affects eligibility, review priority or a tie. Preserve the reason and references for each decision. The public fixtures measure regressions on known examples. Claims about broader job relevance need separate, independently judged examples.
+
+### Compare rankings
+
+The [five fictional cases](benchmarks/synthetic.json) require an explicit city. The evaluation compares group-aware nDCG@5 against first-seen and literal-title order and checks abstention separately. Run `uv run --frozen python -m benchmarks.evaluate --resolve-districts` to see where district inference changes the results.
+
+To compare the same jobs across two builds, substitute the Python executable from a trusted prior installation.
+
+```sh
+uv run --frozen python -m benchmarks.cv_demo --snapshot | \
+  uv run --frozen python -m benchmarks.cv_compare \
+    --baseline-python /path/to/trusted/prior/bin/python
+```
 
 ## Review a release draft
 
