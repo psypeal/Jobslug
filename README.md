@@ -7,9 +7,9 @@
 <details name="jobslug-language" lang="zh-CN">
 <summary align="center"><strong>用 AI 助手在猎聘找工作</strong></summary>
 
-<div align="center" id="chinese">
+<div align="center" id="user-content-chinese">
 
-[English](#english) &nbsp; / &nbsp; **简体中文**
+[English](#user-content-english) &nbsp; / &nbsp; **简体中文**
 
 [接入助手](docs/setup.zh-CN.md) &nbsp; · &nbsp; [匹配规则](docs/agent-workflow.zh-CN.md) &nbsp; · &nbsp; [v0.1.0](https://github.com/psypeal/Jobslug/releases/tag/v0.1.0)
 
@@ -54,9 +54,9 @@ uvx --from git+https://github.com/psypeal/Jobslug@v0.1.0 jobslug demo --summary
 <details name="jobslug-language" lang="en" open>
 <summary align="center"><strong>Search Liepin with your AI agent</strong></summary>
 
-<div align="center" id="english">
+<div align="center" id="user-content-english">
 
-**English** &nbsp; / &nbsp; [简体中文](#chinese)
+**English** &nbsp; / &nbsp; [简体中文](#user-content-chinese)
 
 [Agent setup](docs/setup.md) &nbsp; · &nbsp; [Ranking](docs/agent-workflow.md) &nbsp; · &nbsp; [v0.1.0](https://github.com/psypeal/Jobslug/releases/tag/v0.1.0)
 
